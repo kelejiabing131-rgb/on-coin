@@ -1,0 +1,241 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 98%;
+    --primary: 192 91% 56%;
+    --primary-foreground: 0 0% 3.9%;
+    --secondary: 270 60% 60%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 64%;
+    --accent: 192 91% 56%;
+    --accent-foreground: 0 0% 3.9%;
+    --destructive: 0 84% 60%;
+    --success: 142 76% 48%;
+    --border: 0 0% 14%;
+    --ring: 192 91% 56%;
+    --radius: 0.75rem;
+    --ai-accent: 180 100% 70%;
+    --ai-glow: 180 100% 70% / 0.15;
+    --ai-bg: 180 100% 70% / 0.05;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted));
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
+}
+
+@layer utilities {
+  .glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .ai-glow {
+    border: 1px solid hsl(180 100% 70% / 0.2);
+    background: hsl(180 100% 70% / 0.05);
+    box-shadow: 0 0 20px hsl(180 100% 70% / 0.1), inset 0 0 20px hsl(180 100% 70% / 0.03);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hover-lift {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  }
+
+  .live-indicator {
+    animation: livePulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes livePulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  /* Energy Ball 动画 */
+  .energy-breathe {
+    animation: energyBreathe 3s ease-in-out infinite;
+  }
+
+  @keyframes energyBreathe {
+    0%, 100% { box-shadow: 0 0 12px hsl(180 100% 70% / 0.2); }
+    50% { box-shadow: 0 0 24px hsl(180 100% 70% / 0.5); }
+  }
+
+  .energy-content-ready {
+    animation: energyContentReady 1.5s ease-in-out infinite;
+  }
+
+  @keyframes energyContentReady {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 12px hsl(142 76% 48% / 0.3); }
+    50% { transform: scale(1.08); box-shadow: 0 0 24px hsl(142 76% 48% / 0.5); }
+  }
+
+  .energy-quiz-ready {
+    animation: energyQuizReady 2s ease-out infinite;
+  }
+
+  @keyframes energyQuizReady {
+    0% { box-shadow: 0 0 0 0 hsl(45 100% 60% / 0.5); }
+    50% { box-shadow: 0 0 0 14px hsl(45 100% 60% / 0); }
+    100% { box-shadow: 0 0 0 0 hsl(45 100% 60% / 0); }
+  }
+
+  /* 语音厅声纹脉冲 */
+  .voice-speaking {
+    animation: voiceSpeaking 1.2s ease-in-out infinite;
+  }
+
+  @keyframes voiceSpeaking {
+    0% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.15); opacity: 0.2; }
+    100% { transform: scale(1); opacity: 0.6; }
+  }
+
+  /* 礼物动效：浮起 */
+  .gift-float-up {
+    animation: giftFloatUp 2.5s ease-out forwards;
+  }
+
+  @keyframes giftFloatUp {
+    0% { transform: translateY(80px) scale(0.5); opacity: 0; }
+    15% { opacity: 1; transform: translateY(0) scale(1); }
+    75% { opacity: 1; transform: translateY(-10px) scale(1); }
+    100% { opacity: 0; transform: translateY(-50px) scale(0.8); }
+  }
+
+  /* 礼物动效：鲸鱼横穿 */
+  .gift-swim {
+    animation: giftSwim 3s ease-in-out forwards;
+  }
+
+  @keyframes giftSwim {
+    0% { transform: translateX(-120%); opacity: 0; }
+    10% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { transform: translateX(100vw); opacity: 0; }
+  }
+
+  /* 礼物动效：全屏金光 */
+  .gift-golden-flash {
+    animation: goldenFlash 3.5s ease-in-out forwards;
+  }
+
+  @keyframes goldenFlash {
+    0% { opacity: 0; }
+    12% { opacity: 1; }
+    65% { opacity: 0.85; }
+    100% { opacity: 0; }
+  }
+
+  /* ─── 视频区礼物叠加层动画 ─── */
+
+  /* 横幅从左侧滑入，停留，再淡出 */
+  .gift-banner-slide {
+    animation: giftBannerSlide 3.5s ease-out forwards;
+  }
+
+  @keyframes giftBannerSlide {
+    0% { transform: translateX(-100%); opacity: 0; }
+    8% { transform: translateX(0); opacity: 1; }
+    78% { transform: translateX(0); opacity: 1; }
+    100% { transform: translateX(-12px); opacity: 0; }
+  }
+
+  /* 中型礼物：视频区内浮起 */
+  .gift-overlay-float {
+    animation: giftOverlayFloat 2.8s ease-out forwards;
+  }
+
+  @keyframes giftOverlayFloat {
+    0% { transform: translateY(60px) scale(0.6); opacity: 0; }
+    12% { opacity: 1; transform: translateY(0) scale(1); }
+    70% { opacity: 1; transform: translateY(-8px) scale(1); }
+    100% { opacity: 0; transform: translateY(-40px) scale(0.85); }
+  }
+
+  /* 中型礼物：视频区内横穿 */
+  .gift-overlay-swim {
+    animation: giftOverlaySwin 2.8s ease-in-out forwards;
+  }
+
+  @keyframes giftOverlaySwin {
+    0% { transform: translateX(-120%); opacity: 0; }
+    8% { opacity: 1; }
+    82% { opacity: 1; }
+    100% { transform: translateX(calc(100vw)); opacity: 0; }
+  }
+
+  /* 大型礼物：金色光效淡入淡出 */
+  .gift-overlay-golden {
+    animation: giftOverlayGolden 3.8s ease-in-out forwards;
+  }
+
+  @keyframes giftOverlayGolden {
+    0% { opacity: 0; }
+    10% { opacity: 1; }
+    60% { opacity: 0.9; }
+    100% { opacity: 0; }
+  }
+
+  /* 径向渐变辅助 */
+  .bg-gradient-radial {
+    background: radial-gradient(circle, var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to));
+  }
+}
